@@ -1,0 +1,20 @@
+{% extends 'livres/base.html' %}
+{% block title %}Supprimer{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card p-4 text-center">
+        <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+        <h4 class="fw-bold">Confirmer la suppression</h4>
+        <p class="text-muted">Voulez-vous vraiment supprimer <strong>{{ livre.titre }}</strong> ?</p>
+        <form method="post" class="d-flex gap-2 justify-content-center">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-2"></i>Supprimer</button>
+          <a href="{% url 'catalogue' %}" class="btn btn-outline-dark">Annuler</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

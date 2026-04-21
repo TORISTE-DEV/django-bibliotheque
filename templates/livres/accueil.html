@@ -1,0 +1,58 @@
+{% extends 'livres/base.html' %}
+{% block title %}Accueil — BiblioThèque{% endblock %}
+{% block content %}
+<div class="page-header text-center">
+  <div class="container">
+    <h1 class="fw-bold"><i class="fas fa-book-open me-3"></i>Bienvenue à la BiblioThèque</h1>
+    <p class="lead mt-2">Découvrez, empruntez et lisez des milliers de livres</p>
+    <a href="{% url 'catalogue' %}" class="btn btn-accent btn-lg mt-2"><i class="fas fa-search me-2"></i>Explorer le catalogue</a>
+  </div>
+</div>
+
+<div class="container">
+  {% if not user.is_authenticated %}
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-8">
+      <div class="card text-center p-4" style="border-left: 4px solid var(--accent);">
+        <h5><i class="fas fa-info-circle me-2 text-warning"></i>Connectez-vous pour emprunter des livres</h5>
+        <p class="text-muted">Créez votre compte gratuitement pour accéder à tous les services.</p>
+        <div>
+          <a href="{% url 'connexion' %}" class="btn btn-outline-dark me-2">Se connecter</a>
+          <a href="{% url 'inscription' %}" class="btn btn-accent">S'inscrire</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <h3 class="mb-3 fw-bold"><i class="fas fa-star me-2 text-warning"></i>Derniers ajouts</h3>
+  <div class="row g-3">
+    {% for livre in livres %}
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <div class="text-center mb-3">
+            <div style="width:70px;height:90px;background:linear-gradient(135deg,#2c3e50,#34495e);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;">
+              <i class="fas fa-book fa-2x text-white"></i>
+            </div>
+          </div>
+          <h6 class="card-title fw-bold">{{ livre.titre }}</h6>
+          <p class="card-text text-muted small">{{ livre.auteur }}</p>
+          {% if livre.categorie %}<span class="badge bg-secondary mb-2">{{ livre.categorie }}</span>{% endif %}
+          <div class="mt-auto">
+            {% if livre.disponible %}
+              <span class="badge badge-dispo w-100 mb-2">Disponible</span>
+            {% else %}
+              <span class="badge badge-indispo w-100 mb-2">Indisponible</span>
+            {% endif %}
+            <a href="{% url 'detail_livre' livre.pk %}" class="btn btn-sm btn-outline-dark w-100">Voir détails</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">Aucun livre disponible pour l'instant.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

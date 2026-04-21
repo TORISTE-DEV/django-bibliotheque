@@ -1,0 +1,28 @@
+{% extends 'livres/base.html' %}
+{% block title %}Retour livre{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card p-4">
+        <h3 class="fw-bold mb-1"><i class="fas fa-undo me-2 text-success"></i>Enregistrer un retour</h3>
+        <p class="text-muted">{{ emprunt.livre.titre }} — {{ emprunt.lecteur.username }}</p>
+        <hr>
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+          </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-success w-100"><i class="fas fa-check me-2"></i>Confirmer le retour</button>
+          <a href="{% url 'tous_les_emprunts' %}" class="btn btn-outline-dark w-100 mt-2">Annuler</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>document.querySelectorAll('input').forEach(el => el.classList.add('form-control'));</script>
+{% endblock %}

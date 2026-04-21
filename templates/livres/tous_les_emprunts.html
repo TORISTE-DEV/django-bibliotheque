@@ -1,0 +1,37 @@
+{% extends 'livres/base.html' %}
+{% block title %}Tous les emprunts{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container"><h2 class="fw-bold"><i class="fas fa-list me-2"></i>Tous les emprunts</h2></div>
+</div>
+<div class="container">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle bg-white rounded shadow-sm">
+      <thead class="table-dark"><tr><th>Lecteur</th><th>Livre</th><th>Emprunté le</th><th>Retour prévu</th><th>Retour effectif</th><th>Statut</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for e in emprunts %}
+        <tr>
+          <td>{{ e.lecteur.get_full_name|default:e.lecteur.username }}</td>
+          <td>{{ e.livre.titre }}</td>
+          <td>{{ e.date_emprunt }}</td>
+          <td>{{ e.date_retour_prevue }}</td>
+          <td>{{ e.date_retour_effective|default:"—" }}</td>
+          <td>
+            {% if e.statut == 'en_cours' %}<span class="badge bg-primary">En cours</span>
+            {% elif e.statut == 'retourne' %}<span class="badge bg-success">Retourné</span>
+            {% else %}<span class="badge bg-danger">En retard</span>{% endif %}
+          </td>
+          <td>
+            {% if e.statut == 'en_cours' %}
+            <a href="{% url 'retour_livre' e.pk %}" class="btn btn-sm btn-success"><i class="fas fa-undo"></i></a>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center text-muted py-3">Aucun emprunt enregistré.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
